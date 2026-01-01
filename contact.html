@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Travel Pakistan With Us</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="background-color: var(--deep-blue); color: var(--white); transition: background-color 0.4s ease, color 0.4s ease;">
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html">Travel Pakistan With Us</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="destinations.html">DESTINATIONS</a></li>
+                <li><a href="booking.html">BOOKING</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+        
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="login.html" class="login-btn">LOGIN</a>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="theme-icon">✨</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="booking-section contact-hero fade-in" style="padding-top: 150px; min-height: 85vh;">
+    <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+        <h2 style="color: var(--accent);">Contact Us</h2>
+        <p style="color: var(--white); opacity: 0.9;">We would love to hear from you</p>
+    </div>
+
+    <form class="booking-form contact-form-layout" style="background: var(--glass); border: 1px solid var(--glass); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px);">
+        <div class="form-group">
+            <label for="name" style="color: var(--accent); display: block; margin-bottom: 8px;">Full Name</label>
+            <input type="text" id="name" placeholder="Your name" required style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass); color: var(--white); border-radius: 8px;">
+        </div>
+
+        <div class="form-group">
+            <label for="email" style="color: var(--accent); display: block; margin-bottom: 8px;">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" required style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass); color: var(--white); border-radius: 8px;">
+        </div>
+
+        <div class="form-group full-width">
+            <label for="message" style="color: var(--accent); display: block; margin-bottom: 8px;">Message</label>
+            <textarea id="message" rows="6" placeholder="Write your message here" required style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass); color: var(--white); border-radius: 8px; resize: none;"></textarea>
+        </div>
+
+        <div class="button-container" style="margin-top: 20px;">
+            <button type="submit" class="booking-btn" style="width: 100%; background: var(--accent); color: var(--deep-blue); font-weight: bold; padding: 15px; border-radius: 8px; border: none; cursor: pointer; transition: 0.3s;">Send Message</button>
+        </div>
+    </form>
+</section>
+
+<div id="music-control" class="music-btn" style="cursor: pointer;">
+    <span id="music-icon">🔈</span> 
+    <span id="music-text">SOUND ON</span>
+</div>
+
+<script src="js/audio-manager.js" id="audio-script"></script>
+<footer class="footer">
+    <p>© 2025 Travel Pakistan With Us</p>
+</footer>
+
+<script src="js/audio-manager.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+
+</body>
+</html>

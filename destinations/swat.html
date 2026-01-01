@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swat Valley | Travel Pakistan With Us</title>
+
+    <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-bg: #0a0f19;
+        }
+
+        /* UPDATED: Background uses theme variable */
+        body {
+            background-color: var(--deep-blue);
+            color: var(--white);
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- Hero Section (Kept Original) --- */
+        .destination-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;            
+            flex-direction: column;   
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); 
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 7.5vw, 5.5rem);
+            text-transform: uppercase;
+            color: #ffffff !important;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;         
+            margin: 0 auto 35px auto;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-btn {
+            background-color: var(--accent);
+            color: var(--deep-blue);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+
+        /* --- Quick Facts Bar: UPDATED for theme --- */
+        .facts-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            background: var(--glass);
+            border-top: 1px solid var(--accent);
+            border-bottom: 1px solid var(--accent);
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        .fact-item h4 { color: var(--accent); margin: 0 0 5px 0; text-transform: uppercase; font-size: 0.8rem; }
+        .fact-item p { color: var(--white); }
+
+        /* --- Slider Section & Metallic Text --- */
+        .slider-section { padding: 80px 5%; text-align: center; position: relative; }
+        .slider-container { position: relative; max-width: 1400px; margin: 0 auto; }
+        
+        .slider-wrapper {
+            display: flex;
+            overflow-x: auto;
+            gap: 25px;
+            padding: 40px 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+        .slider-wrapper::-webkit-scrollbar { display: none; }
+
+        .slide-card {
+            flex: 0 0 350px;
+            height: 450px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            scroll-snap-align: center;
+            border: 1px solid var(--glass);
+        }
+
+        .slide-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .slide-card:hover img { transform: scale(1.1); }
+
+        .slide-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .slide-info h4 {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            display: inline-block;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+        }
+
+        .slide-info p { color: #fff; margin: 0; font-size: 0.95rem; }
+
+        /* --- Arrows: UPDATED for theme --- */
+        .nav-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: var(--deep-blue); color: var(--accent); border: 1px solid var(--accent);
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 100;
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s;
+        }
+        .nav-arrow:hover { background: var(--accent); color: var(--deep-blue); }
+        .prev-arrow { left: -25px; }
+        .next-arrow { right: -25px; }
+
+        /* --- Music Control: UPDATED for theme --- */
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--deep-blue); border: 1px solid var(--accent);
+            padding: 12px 24px; border-radius: 50px; cursor: pointer;
+            z-index: 1000; display: flex; align-items: center; gap: 10px;
+            font-weight: bold; color: var(--accent); transition: 0.3s;
+        }
+        .music-btn:hover { background: var(--accent); color: var(--deep-blue); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="../index.html">Travel Pakistan With Us</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <ul>
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="../destinations.html">DESTINATIONS</a></li>
+                <li><a href="../booking.html">BOOKING</a></li>
+                <li><a href="../about.html">ABOUT</a></li>
+                <li><a href="../contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="../login.html" class="login-btn">LOGIN</a>
+            <button id="theme-toggle" class="theme-btn" style="margin-left: 10px;">
+                <span class="theme-icon">✨</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="hero destination-hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="../assets/videos/swat.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Swat Valley</h1>
+        <p>The Switzerland of the East, home to lush greenery and emerald rivers.</p>
+        <a href="../booking.html" class="cta-btn">Check Availability</a>
+    </div>
+</section>
+
+<div class="facts-bar">
+    <div class="fact-item"><h4>Best Time</h4><p>March — October</p></div>
+    <div class="fact-item"><h4>Elevation</h4><p>980 Meters</p></div>
+    <div class="fact-item"><h4>Vibe</h4><p>Lush & Cultural</p></div>
+    <div class="fact-item"><h4>Avg Temp</h4><p>22°C</p></div>
+</div>
+
+<section class="destination-info reveal" style="padding: 100px 10%; text-align: center;">
+    <h2 style="color: var(--accent); font-size: 2.5rem; margin-bottom: 20px;">Why Visit Swat?</h2>
+    <p style="max-width: 800px; margin: 0 auto; color: var(--white); line-height: 1.8; font-size: 1.1rem; opacity: 0.8;">
+        Swat is a masterpiece of nature, offering a mix of vibrant history and breathtaking alpine scenery. From skiing at Malam Jabba to trekking in Kalam, it is a destination that captures the heart of every adventurer.
+    </p>
+</section>
+
+<section class="slider-section reveal">
+    <h3 style="font-size: 2.5rem; margin-bottom: 10px; color: var(--white);">SWAT'S TREASURES</h3>
+    <p style="color: var(--accent); margin-bottom: 30px;">Explore the most iconic landmarks of the region</p>
+    
+    <div class="slider-container">
+        <button class="nav-arrow prev-arrow" onclick="moveSlider(-1)">&#10094;</button>
+        <div class="slider-wrapper" id="swatSlider">
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1622312217112-c2b64757c918?w=500" alt="Kalam Valley">
+                <div class="slide-info"><h4>Kalam Valley</h4><p>Gateway to Ushu Forest.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450?w=500" alt="Malam Jabba">
+                <div class="slide-info"><h4>Malam Jabba</h4><p>Pakistan's premier ski resort.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1595856411514-419614774643?w=500" alt="Mahodand Lake">
+                <div class="slide-info"><h4>Mahodand Lake</h4><p>The lake of fishes.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/04/ef/5c/white-palace-marghazar.jpg?w=500" alt="White Palace">
+                <div class="slide-info"><h4>White Palace</h4><p>Royal heritage of Marghazar.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://clickpakistan.org/wp-content/uploads/2021/04/Kumrat-Valley.jpg?w=500" alt="Kumrat Valley">
+                <div class="slide-info"><h4>Kumrat Valley</h4><p>The hidden forest paradise.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Fizagat_Park_Swat.jpg?w=500" alt="Fizagat Park">
+                <div class="slide-info"><h4>Fizagat Park</h4><p>Riverside recreation in Mingora.</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1614538830177-3e6f66948598?w=500" alt="Ushu Forest">
+                <div class="slide-info"><h4>Ushu Forest</h4><p>Tall pines and wild trails.</p></div>
+            </div>
+        </div>
+        <button class="nav-arrow next-arrow" onclick="moveSlider(1)">&#10095;</button>
+    </div>
+</section>
+
+<div id="music-control" class="music-btn" style="cursor: pointer;">
+    <span id="music-icon">🔈</span> 
+    <span id="music-text">SOUND ON</span>
+</div>
+
+<script src="js/audio-manager.js" id="audio-script"></script>
+
+<footer class="footer" style="padding: 50px 0; border-top: 1px solid var(--glass); text-align: center;">
+    <p>© 2025 Travel Pakistan With Us</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/audio-manager.js"></script>
+
+<script>
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            if (elementTop < windowHeight - 150) { 
+                reveals[i].classList.add("active"); 
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal();
+
+    function moveSlider(direction) {
+        const slider = document.querySelector('.slider-wrapper');
+        if (slider) {
+            slider.scrollBy({ 
+                left: direction * 370, 
+                behavior: 'smooth' 
+            });
+        }
+    }
+</script>
+</body>
+</html>

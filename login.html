@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Travel Pakistan With Us</title>
+
+    <link rel="stylesheet" href="css/themes.css"> <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    
+</head>
+<body class="sub-page" style="background-color: var(--deep-blue); color: var(--white);"> 
+<div id="scroll-progress"></div>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html">Travel Pakistan With Us</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="destinations.html">DESTINATIONS</a></li>
+                <li><a href="booking.html">BOOKING</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+        
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="login.html" class="login-btn">LOGIN</a>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="theme-icon">✨</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="booking-section fade-in" style="padding-top: 150px; min-height: 80vh; display: flex; flex-direction: column; align-items: center;">
+    <div class="section-header" style="text-align: center;">
+        <h2 style="color: var(--accent);">User Login</h2>
+        <p style="color: var(--white); opacity: 0.8;">Access your account to manage your trips</p>
+    </div>
+
+    <form class="booking-form" style="max-width: 400px; width: 100%; background: var(--glass); padding: 40px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid var(--accent);">
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="login-email" style="display: block; color: var(--accent); margin-bottom: 10px;">Email Address</label>
+            <input type="email" id="login-email" placeholder="Enter email" style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass); color: var(--white); border-radius: 5px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 30px;">
+            <label for="login-password" style="display: block; color: var(--accent); margin-bottom: 10px;">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password" style="width: 100%; padding: 12px; background: transparent; border: 1px solid var(--glass); color: var(--white); border-radius: 5px;">
+        </div>
+
+        <button type="submit" class="booking-btn" style="width: 100%; background-color: var(--accent); color: var(--deep-blue); font-weight: bold;">Login</button>
+        
+        <p style="color: var(--white); opacity: 0.6; font-size: 0.9rem; margin-top: 20px; text-align: center;">
+            Don't have an account? <a href="#" style="color: var(--accent); text-decoration: none; font-weight: bold;">Sign Up</a>
+        </p>
+    </form>
+</section>
+
+<div id="music-control" class="music-btn" style="cursor: pointer;">
+    <span id="music-icon">🔈</span> 
+    <span id="music-text">SOUND ON</span>
+</div>
+
+<script src="js/audio-manager.js" id="audio-script"></script>
+
+<footer class="footer">
+    <p>© 2025 Travel Pakistan With Us</p>
+</footer>
+
+<script src="js/audio-manager.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+
+</body>
+</html>

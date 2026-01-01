@@ -1,0 +1,48 @@
+/* --- THEME ARCHITECTURE ---
+   ORIGINAL (Midnight Blue & Gold) */
+:root {
+    --deep-blue: #0a0f19; 
+    --accent: #C9A24D;
+    --white: #F5F5F5;
+    --glass: rgba(255, 255, 255, 0.05);
+    --sand: #D8CFC4;
+    --nav-bg: rgba(0, 0, 0, 0.5); /* For the transparent state */
+    --overlay-color: rgba(0, 0, 0, 0.5); /* Hero Video Tint */
+    --theme-speed: 0.5s;
+}
+
+/* 2. OLED DARK (Pure Black & Silver) */
+[data-theme="dark"] {
+    --deep-blue: #000000; 
+    --accent: #A0A0A0; /* Silver */
+    --white: #d1d1d1;
+    --glass: rgba(255, 255, 255, 0.02);
+    --sand: #888888;
+    --nav-bg: rgba(0, 0, 0, 0.8);
+    --overlay-color: rgba(0, 0, 0, 0.8); /* Dims video for OLED */
+}
+
+/* 3. LIGHT MODE (Fresh Day) */
+[data-theme="light"] {
+    --deep-blue: #f1f3f2;  
+    --nav-bg: #eaedeb;     
+    --white: #2c3e50;      
+    /* Darker Gold/Teal for better visibility on white */
+    --accent: #b08d3a; 
+    --glass: rgba(0, 0, 0, 0.03); 
+}
+/* Specifically targeting the footer when in Light Mode */
+[data-theme="light"] .footer {
+    background-color: #f0f0f0 !important; /* Or whatever light color you want */
+    color: #1a1a1a !important;
+    border-top: 1px solid #ddd;
+}
+
+[data-theme="light"] .footer p, 
+[data-theme="light"] .footer a,
+[data-theme="light"] .footer i {
+    color: #1a1a1a !important;
+}
+[data-theme="light"] .mobile-menu-btn span {
+    background-color: var(--white); /* Turns the 3 lines black */
+}

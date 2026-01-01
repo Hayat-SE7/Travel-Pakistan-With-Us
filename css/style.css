@@ -1,0 +1,1343 @@
+/* ===============================
+   ROOT VARIABLES (DESIGN SYSTEM)
+================================ */
+/* ===============================
+    ROOT VARIABLES (DESIGN SYSTEM)
+================================ */
+:root {
+    --dark-green: #1E3A34;
+    --deep-blue: #0a0f19; 
+    --sand: #D8CFC4;
+    --accent: #C9A24D; 
+    --white: #F5F5F5;
+    --glass: rgba(255, 255, 255, 0.05);
+    
+    /* DEFINED STARTING VALUES */
+    --nav-bg: transparent; 
+    --theme-speed: 0.4s;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    /* This ensures the whole page background follows your theme */
+    background-color: var(--deep-blue) !important; 
+    color: var(--white);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+/* ===============================
+    MASTER NAVBAR (THEME AWARE)
+================================ */
+/* ===============================
+    MASTER NAVBAR (THEME AWARE)
+================================ */
+/* Base Navbar - Transparent at top */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 60px;
+    /* Uses the softer color from themes.css */
+    background: var(--nav-bg) !important; 
+    transition: all 0.4s ease-in-out;
+}
+
+/* Force Navbar to be Light when the theme is Light */
+[data-theme="light"] .navbar {
+    --nav-bg: #f4f7f6; /* Force it to off-white at the top */
+    background: var(--nav-bg) !important;
+}
+
+/* Scrolled State */
+.navbar.scrolled {
+    background: var(--deep-blue) !important; 
+    padding: 15px 60px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-bottom: 1px solid var(--glass);
+}
+
+/* Text & Logo Colors */
+/* Ensure hover is visible in both Light and Dark modes */
+.navbar .nav-links ul li a:hover, 
+.navbar .nav-links ul li a.active {
+    color: var(--accent) !important;
+    text-shadow: 0 0 10px rgba(201, 162, 77, 0.3); /* Adds a subtle glow */
+}
+
+/* Optional: Add a small underline animation to make it more obvious */
+.navbar .nav-links ul li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.navbar .nav-links ul li a:hover::after {
+    width: 100%;
+}
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Logo & Link Colors - These automatically flip to dark text in Light Mode */
+.logo a, 
+.nav-links ul li a {
+    font-family: var(--font-heading);
+    text-decoration: none;
+    color: var(--white) !important; 
+    transition: color 0.3s ease;
+    font-weight: 700;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: var(--accent) !important;
+}
+
+/* ===============================
+    MASTER BUTTONS & HOVERS
+================================ */
+
+/* 1. Login Button (Outline Style) */
+.login-btn {
+    padding: 10px 25px;
+    border: 1px solid var(--accent);
+    color: var(--accent) !important;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: var(--accent);
+    color: var(--deep-blue) !important; /* Flips text color for contrast */
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* 2. Solid Theme Buttons (Explore, Plan, Booking, etc.) */
+/* This covers EVERY solid button in your project */
+.cta-btn, 
+.booking-btn, 
+.plan-btn, 
+.book-btn-main, 
+.details-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: var(--accent) !important;
+    /* var(--deep-blue) ensures text is dark on light buttons and light on dark buttons */
+    color: var(--deep-blue) !important; 
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover, 
+.booking-btn:hover, 
+.plan-btn:hover, 
+.book-btn-main:hover, 
+.details-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--glass);
+    filter: brightness(1.1); /* Makes the button pop slightly */
+}
+
+/* 3. Theme Toggle Button Fix */
+/* The Toggle Button Container */
+.theme-btn {
+    background: var(--glass);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+/* The Icon Animation */
+.theme-icon {
+    font-size: 1.2rem;
+    transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    display: inline-block;
+}
+
+/* When the button is clicked/hovered */
+.theme-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* Rotation Trigger: 
+   This assumes your JS toggles a class on the body or the button itself.
+   We rotate the icon whenever the button is active or the theme changes. */
+.theme-btn:active .theme-icon {
+    transform: rotate(360deg) scale(1.2);
+}
+
+/* If your JS adds .light-mode to the body, we can flip the icon state */
+body.light-mode #theme-toggle .theme-icon {
+    transform: rotate(-360deg);
+}
+.theme-btn::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.theme-btn:active::after {
+    transform: scale(2);
+    opacity: 0.2;
+    transition: 0s;
+}
+/* ===============================
+   HERO SECTION (CENTERED & ONE-LINE)
+================================ */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Stack all videos in the exact same spot */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 0;
+    
+    /* Start them all as invisible */
+    opacity: 0; 
+    /* This creates the smooth "cross-fade" effect */
+    transition: opacity var(--theme-speed) ease-in-out;
+}
+
+/* --- VISIBILITY LOGIC --- */
+
+/* 1. By default (Original Theme), only show the first video */
+.original-v {
+    opacity: 1;
+}
+
+/* 2. When the Body has [data-theme="dark"], show the Dark video */
+[data-theme="dark"] .original-v { opacity: 0; }
+[data-theme="dark"] .dark-v { opacity: 1; }
+
+/* 3. When the Body has [data-theme="light"], show the Light video */
+[data-theme="light"] .original-v { opacity: 0; }
+[data-theme="light"] .light-v { opacity: 1; }
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Use variable so the tint changes with theme */
+    background: var(--overlay-color); 
+    z-index: 1;
+    transition: background var(--theme-speed) ease;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10; 
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Update your Hero H1 */
+.hero-content h1 {
+    font-family: var(--font-heading);
+    /* This makes it scale: Min 2rem, Preferred 6vw, Max 4.5rem */
+    font-size: clamp(2rem, 6vw, 4.5rem) !important; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   GOLD GLOW BUTTON HOVER (RESTORED)
+================================ */
+.cta-btn, 
+.booking-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: var(--accent);
+    color: #000;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 20; /* Fixed: Sits above the video overlay */
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cta-btn:hover, 
+.booking-btn:hover {
+    box-shadow: 0 0 25px rgba(201, 162, 77, 0.7); /* The "Good" Glow */
+    transform: translateY(-3px); /* Subtle lift */
+    background: var(--accent); /* Keeps it Gold */
+}
+
+/* ===============================
+   DESTINATIONS GRID (CLEANED)
+================================ */
+.destinations {
+    padding: 120px 5%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    color: var(--accent);
+    font-size: 16px;
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.destination-link {
+    text-decoration: none;
+}
+
+.destination-card {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: 0.6s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 30px;
+    color: #fff;
+}
+
+.card-content h3 {
+    font-family: var(--font-heading);
+    color: var(--accent); /* No more purple! */
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 14px;
+    color: var(--sand);
+}
+
+/* ===============================
+   BOOKING & FOOTER
+================================ */
+/* --- Booking Section --- */
+.booking-section {
+    padding: 100px 5%;
+    /* Background now follows your theme.css variables */
+    background-color: var(--deep-blue);
+    transition: background-color var(--theme-speed) ease;
+}
+
+/* --- The Glass Form Container --- */
+.booking-form {
+    max-width: 1100px;
+    margin: auto;
+    /* Uses your dynamic glass variable */
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 30px;
+    /* Border color matches your current accent (Gold/Silver) */
+    border: 1px solid rgba(179, 141, 61, 0.2);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    align-items: end;
+    transition: all var(--theme-speed) ease;
+}
+
+/* Light Mode Specific: Pure white elevated card */
+[data-theme="light"] .booking-form {
+    background: #ffffff !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* --- Form Labels --- */
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Input & Select Styling --- */
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    /* Adapts background to theme */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white); /* Turns dark in light mode automatically */
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Light Mode Input Adjustment */
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group select {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Themed Booking Button --- */
+.booking-btn {
+    grid-column: 1 / -1; 
+    background: var(--accent) !important;
+    color: #000000 !important; /* High contrast black text on gold/silver */
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.booking-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(201, 162, 77, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Date Picker Icon Color Fix */
+input::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* White icon for dark mode */
+}
+[data-theme="light"] input::-webkit-calendar-picker-indicator {
+    filter: invert(0); /* Dark icon for light mode */
+}
+
+.footer {
+    /* Use the variable instead of a hex code */
+    background-color: var(--nav-bg); 
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Ensure social icons also change */
+.footer .social-icons a {
+    color: var(--white);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+    .navbar { padding: 15px 30px; }
+    .hero-content h1 { font-size: 38px; white-space: normal; } 
+}
+/* ===============================
+   SPECIFIC ABOUT PAGE FIXES
+================================ */
+
+/* 1. Fix Hero Overlap & Theme Compatibility */
+.about-hero-section {
+    position: relative;
+    padding-top: 150px; 
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Background uses theme variable for fallback color */
+    background: var(--deep-blue) url('../assets/images/about-bg.jpg') center/cover no-repeat;
+    transition: background-color 0.4s ease;
+}
+
+/* 2. Fix Text Visibility with Theme-Aware Overlay */
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Uses the glass variable or a semi-transparent version of deep-blue */
+    background: var(--glass); 
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.about-hero-content h2 {
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+}
+
+.about-hero-content p {
+    color: var(--white);
+}
+
+/* 3. Fix Culture Section Spacing & Theme */
+.culture-grid-section {
+    padding: 100px 5%;
+    background-color: var(--deep-blue); /* Changed from #0a0f19 */
+    position: relative;
+    z-index: 5;
+    transition: background-color 0.4s ease;
+}
+
+/* 4. Fix Card Title Colors */
+.culture-grid-section .card-content h3 {
+    color: var(--accent); 
+    font-size: 1.8rem;
+}
+
+.culture-grid-section .card-content p {
+    color: var(--white);
+    opacity: 0.8;
+}
+
+/* 5. Ensure the Navbar adapts */
+.navbar {
+    background: var(--deep-blue);
+    border-bottom: 1px solid var(--glass);
+    transition: background-color 0.4s ease;
+}
+/* ===============================
+   CONTACT PAGE FINAL REFINEMENTS
+================================ */
+
+/* 1. Fix Navbar Overlap (Screenshot 7.PNG) */
+.contact-hero {
+    padding-top: 180px !important; /* Pushes "Contact Us" below the navbar */
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 2. Fix Form Layout (Screenshot 8.PNG) */
+.contact-form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Name and Email side-by-side */
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(201, 162, 77, 0.2);
+}
+
+/* 3. Textarea and Full Width elements */
+.contact-form-layout .full-width {
+    grid-column: 1 / -1; /* Makes Message box span across both columns */
+}
+
+.contact-form-layout textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* 4. Fix Send Message Button (Screenshot 8.PNG) */
+.button-container {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center; /* Centers the button instead of stretching it */
+    margin-top: 20px;
+}
+
+.contact-form-layout .booking-btn {
+    width: auto !important; 
+    padding: 15px 60px !important;
+    cursor: pointer;
+}
+
+/* 5. Mobile Responsiveness */
+@media (max-width: 768px) {
+    .contact-form-layout {
+        grid-template-columns: 1fr; /* Stacks Name/Email on small screens */
+        padding: 25px;
+        width: 90%;
+    }
+    .contact-hero {
+        padding-top: 120px !important;
+    }
+}
+/* ===============================
+   BOOKING PAGE FINAL REFINEMENTS
+================================ */
+
+/* 1. Fix Navbar Overlap (Screenshot 11.PNG) */
+/* This pushes the "Book Your Trip" header below the fixed navbar */
+.booking-hero {
+    padding-top: 180px !important; 
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 2. Fix Form Alignment (Screenshot 8.PNG & 11.PNG) */
+/* Reorganizes the form into a clean 2-column grid */
+.booking-page-layout {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; 
+    gap: 30px !important;
+    max-width: 850px !important;
+    margin: 0 auto !important;
+    padding: 40px !important;
+    background: var(--glass) !important;
+    border: 1px solid rgba(201, 162, 77, 0.2) !important;
+    border-radius: 20px;
+}
+
+/* Ensure labels sit properly above inputs */
+.booking-page-layout .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.booking-page-layout label {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 3. Style Inputs & Select Boxes for clarity */
+.booking-page-layout input, 
+.booking-page-layout select {
+    width: 100% !important;
+    padding: 12px !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* 4. Center the Check Availability Button (Screenshot 11.PNG) */
+/* This prevents the button from stretching too wide */
+.booking-btn-container {
+    grid-column: 1 / -1; 
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.booking-page-layout .booking-btn {
+    width: auto !important;
+    min-width: 300px;
+    padding: 15px 50px;
+    margin: 0 !important;
+    transition: all 0.3s ease;
+}
+
+/* 5. Mobile Responsiveness */
+@media (max-width: 768px) {
+    .booking-page-layout {
+        grid-template-columns: 1fr !important; /* Stacks form on phones */
+        width: 90%;
+    }
+    .booking-hero {
+        padding-top: 130px !important;
+    }
+}
+/* ===============================
+   HOME PAGE BOOKING (HORIZONTAL)
+================================ */
+.booking-section {
+    padding: 100px 5%;
+    background-color: var(--deep-blue);
+    text-align: center;
+}
+
+.booking-form.horizontal-form {
+    display: flex;
+    flex-direction: row; /* Keeps it in one line as seen in home.PNG */
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.horizontal-form .form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.horizontal-form label {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.horizontal-form input, 
+.horizontal-form select {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* ===============================
+   CENTERED ABOUT SECTION (center.PNG)
+================================ */
+.home-about-centered {
+    padding: 80px 5%;
+    background-color: var(--deep-blue);
+    display: flex; /* Enables flexbox */
+    justify-content: center; /* Centers horizontally */
+    text-align: center; /* Centers the actual text lines */
+}
+
+.about-container {
+    max-width: 800px; /* Prevents the text from being too wide */
+}
+
+.about-container h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 20px;
+    display: block; /* Ensures it sits on its own line */
+}
+
+.about-container p {
+    font-size: 1rem;
+    color: var(--sand);
+    line-height: 1.8;
+    margin: 0 auto; /* Keeps the paragraph centered in its container */
+}
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    background: rgba(201, 162, 77, 0.1); /* Your gold accent color at low opacity */
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.music-btn:hover {
+    background: var(--accent);
+    color: #000;
+}
+
+.music-text {
+    font-weight: 700;
+}
+/* Liquid Smooth Entrance */
+.reveal {
+    opacity: 0;
+    /* Using a larger translate for a more dramatic 'glide' */
+    transform: translate3d(0, 80px, 0); 
+    
+    /* Cubic-bezier for 'Out-Quint' effect: incredibly smooth deceleration */
+    transition: opacity 1.4s cubic-bezier(0.23, 1, 0.32, 1), 
+                transform 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+    
+    backface-visibility: hidden;
+    perspective: 1000px;
+    will-change: transform, opacity;
+}
+
+.reveal.active {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+}
+
+/* Natural Staggered Flow (0.15s intervals) */
+.destinations-grid .reveal:nth-child(1) { transition-delay: 0.1s; }
+.destinations-grid .reveal:nth-child(2) { transition-delay: 0.25s; }
+.destinations-grid .reveal:nth-child(3) { transition-delay: 0.4s; }
+.destinations-grid .reveal:nth-child(4) { transition-delay: 0.55s; }
+
+/* --- FIXED TRIP BUILDER HOOK --- */
+.trip-builder-cta {
+    padding: 80px 0; /* Spacing above/below the section */
+    display: flex;
+    justify-content: center;
+}
+
+.cta-container {
+    background: linear-gradient(135deg, #16213e 0%, #0a0f19 100%);
+    width: 90%;
+    max-width: 1200px;
+    padding: 60px;
+    border-radius: 30px;
+    border: 1px solid rgba(201, 162, 77, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* This pushes text left and button right */
+    gap: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cta-text h2 {
+    color: #C9A24D;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+}
+
+.cta-text p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Button Styling Fix */
+.plan-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 35px;
+    background: #C9A24D;
+    color: #000 !important;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    white-space: nowrap; /* Prevents button text from wrapping */
+    transition: all 0.4s ease;
+}
+
+.plan-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(201, 162, 77, 0.3);
+}
+
+/* Responsive Fix for this section */
+@media (max-width: 768px) {
+    .cta-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    
+    .plan-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* --- Packages Section Styles --- */
+.packages-section {
+    padding: 80px 5%;
+    background-color: var(--deep-blue);
+    transition: background-color var(--theme-speed) ease;
+    /* Vital for sliders */
+    overflow: hidden; 
+}
+
+/* Force Horizontal Layout */
+.mySwiper {
+    width: 100%;
+    padding: 50px 0 80px !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.swiper-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+/* Fix Card Widths */
+.swiper-slide {
+    height: auto;
+    display: flex;
+    width: 100%;
+}
+
+/* Arrow Styling */
+.swiper-button-next, .swiper-button-prev {
+    color: var(--accent) !important;
+    top: 50% !important;
+    z-index: 10;
+    transform: scale(0.7);
+}
+.swiper-button-prev { left: 10px !important; }
+.swiper-button-next { right: 10px !important; }
+
+/* --- The Card --- */
+.package-card {
+    /* Uses your theme's glass/background variable */
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    transition: all var(--theme-speed) ease;
+}
+
+/* Specific fix for card visibility in Light Mode */
+[data-theme="light"] .package-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.package-image {
+    height: 220px;
+    position: relative;
+}
+
+.package-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tag {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: var(--accent);
+    color: #000 !important; /* Always black for contrast on gold */
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* --- THEME TEXT FIXES --- */
+.package-body { 
+    padding: 25px; 
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Title: Uses your dynamic --white variable */
+.package-body h3 { 
+    color: var(--white) !important; 
+    margin-bottom: 10px; 
+    font-size: 1.4rem; 
+    font-weight: 700;
+}
+
+/* Stats: Uses your dynamic --accent variable */
+.stats { 
+    color: var(--accent) !important; 
+    font-size: 0.9rem; 
+    margin-bottom: 15px; 
+    font-weight: 600;
+}
+
+/* Description: Uses your dynamic --white variable with opacity */
+.desc { 
+    color: var(--white) !important; 
+    opacity: 0.7; /* Makes it look like the original grey, but flips to dark */
+    font-size: 0.9rem; 
+    line-height: 1.5; 
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.price {
+    color: var(--white) !important;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+/* --- View Details Button --- */
+.details-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+    background: var(--accent);
+    color: #000 !important; /* Text turns black when button fills gold */
+    box-shadow: 0 0 15px rgba(201, 162, 77, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Pagination Dots */
+.swiper-pagination-bullet {
+    background: var(--white) !important;
+    opacity: 0.3;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--accent) !important;
+    opacity: 1;
+}
+
+/* --- THE POP-UP (MODAL) STYLING --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #0a0f19;
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 700px;
+    border: 1px solid #C9A24D;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: left;
+}
+
+.modal-info h2 { color: #C9A24D; margin-bottom: 20px; }
+.itinerary { list-style: none; padding: 0; margin: 20px 0; }
+.itinerary li { 
+    padding: 10px 0; 
+    border-bottom: 1px solid rgba(201, 162, 77, 0.1); 
+    color: #eee;
+    font-size: 0.95rem;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.3s;
+}
+
+.close-modal:hover { color: #C9A24D; }
+/* --- HOME PAGE CTA --- */
+/* 1. The Trip Builder Wrapper (Around Line 892) */
+.trip-builder-cta {
+    padding: 100px 0;
+    background-color: var(--deep-blue); /* Switches from Blue to Black to White */
+    display: flex;
+    justify-content: center;
+    transition: background-color var(--theme-speed) ease;
+}
+
+/* 2. The Trip Builder Card (Around Line 898) */
+.cta-container {
+    /* Replace hardcoded linear-gradient with this: */
+    background: var(--glass); 
+    backdrop-filter: blur(10px); 
+    
+    border: 1px solid var(--accent); /* Border glows with the accent color */
+    padding: 50px 60px;
+    border-radius: 25px;
+    transition: all var(--theme-speed) ease;
+}
+
+/* 3. The Text inside Trip Builder (Around Line 912) */
+.cta-text h2 { 
+    color: var(--accent); 
+    transition: color var(--theme-speed) ease;
+}
+
+.cta-text p {
+    color: var(--white); /* Turns from white text to dark text in Light Mode */
+    transition: color var(--theme-speed) ease;
+}
+.cta-container {
+    /* REPLACE the linear-gradient with this: */
+    background: var(--glass);
+    backdrop-filter: blur(10px); /* Adds a premium glass look */
+    
+    width: 90%;
+    max-width: 1100px;
+    padding: 50px 60px;
+    border-radius: 25px;
+    
+    /* Update border to use the variable color */
+    border: 1px solid var(--accent); 
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    
+    /* Add this so it fades nicely when you click the button */
+    transition: all var(--theme-speed) ease;
+}
+
+.cta-text { flex: 1; text-align: left; }
+.cta-text h2 { color: #C9A24D; font-size: 2.2rem; margin-bottom: 10px; }
+
+.plan-btn {
+    padding: 18px 40px;
+    background: #C9A24D;
+    color: #000 !important;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+@media (max-width: 850px) {
+    .cta-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+    .cta-text { text-align: center; }
+}
+/* --- Refined Typography & Aesthetics --- */
+.modal-content h2 {
+    font-family: 'Playfair Display', serif; /* Or your site's primary heading font */
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* Clean up the text inside the modal */
+.modal-info p {
+    font-family: 'Segoe UI', Roboto, sans-serif; /* Clean system fonts */
+    font-size: 1rem;
+    line-height: 1.8; /* More space between lines for readability */
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+}
+
+.itinerary li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.itinerary li b {
+    color: #C9A24D;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px; /* Premium spacing */
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* --- Fixed Button Hover & Style --- */
+.book-btn-main {
+    width: 100%;
+    margin-top: 25px;
+    padding: 18px;
+    background: #C9A24D;
+    color: #000 !important;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Smooth bounce effect */
+    box-shadow: 0 4px 15px rgba(201, 162, 77, 0.2);
+}
+
+.book-btn-main:hover {
+    background: #e2ba62; /* Slightly lighter gold */
+    transform: translateY(-3px); /* Lifts up on hover */
+    box-shadow: 0 8px 25px rgba(201, 162, 77, 0.4); /* Gold glow */
+}
+
+.book-btn-main:active {
+    transform: translateY(-1px);
+}
+/* --- Package Image Links --- */
+.adv-bg { 
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
+    url('assets/images/adventure.png'); 
+}
+
+.cul-bg { 
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
+    url('assets/images/cultural.png'); 
+}
+
+.rel-bg { 
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), 
+    url('https://gemini.google.com/share/2c97451bd8b3'); 
+}
+
+/* Ensure images cover the card space properly */
+.package-image {
+    background-size: cover;
+    background-position: center;
+}

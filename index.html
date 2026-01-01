@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Pakistan With Us</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- CSS -->
+  <head>
+    <link rel="stylesheet" href="./css/themes.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+    // Critical: Apply theme before the body even renders to prevent flickering
+    (function() {
+        const index = localStorage.getItem('glowThemeIndex') || 0;
+        const themes = ['original', 'dark', 'light'];
+        const activeTheme = themes[parseInt(index)];
+        
+        if (activeTheme !== 'original') {
+            // Pre-set the attribute so CSS can style the page immediately
+            document.documentElement.setAttribute('data-theme', activeTheme);
+            
+            // This part ensures the body gets the class as soon as it exists
+            window.addEventListener('DOMContentLoaded', () => {
+                document.body.setAttribute('data-theme', activeTheme);
+                if (activeTheme === 'light') document.body.classList.add('light-mode');
+            });
+        }
+    })();
+</script>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html">Travel Pakistan With Us</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="destinations.html">DESTINATIONS</a></li>
+                <li><a href="booking.html">BOOKING</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+        
+        <a href="login.html" class="login-btn">LOGIN</a>
+        <button id="theme-toggle" class="theme-btn">
+    <span class="theme-icon">✨</span>
+</button>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <video class="hero-video original-v" autoplay muted loop playsinline>
+        <source src="assets/videos/hero-video.mp4" type="video/mp4">
+    </video>
+    
+    <video class="hero-video dark-v" autoplay muted loop playsinline>
+        <source src="assets/videos/hero-video.mp4" type="video/mp4">
+    </video>
+    
+    <video class="hero-video light-v" autoplay muted loop playsinline>
+        <source src="assets/videos/hero-video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <h1>Travel Pakistan With Us</h1>
+        <p>Discover the Timeless Beauty</p>
+        <a href="#destinations" class="cta-btn">Explore Destinations</a>
+    </div>
+</section>
+
+<!-- ================= DESTINATIONS ================= -->
+<section id="destinations" class="destinations">
+    <div class="section-header">
+        <h2>Top Destinations</h2>
+        <p>Explore Pakistan’s most breathtaking locations</p>
+    </div>
+
+    <div class="destinations-grid">
+
+        <a href="destinations/hunza.html" class="destination-link">
+            <article class="destination-card">
+                <img src="assets/images/hunza.jpg" alt="Hunza Valley">
+                <div class="card-content">
+                    <h3>Hunza Valley</h3>
+                    <p>Where mountains touch the sky</p>
+                </div>
+            </article>
+        </a>
+
+        <a href="destinations/skardu.html" class="destination-link">
+            <article class="destination-card">
+                <img src="assets/images/skardu.jpg" alt="Skardu">
+                <div class="card-content">
+                    <h3>Skardu</h3>
+                    <p>The gateway to the Karakoram</p>
+                </div>
+            </article>
+        </a>
+
+        <a href="destinations/swat.html" class="destination-link">
+            <article class="destination-card">
+                <img src="assets/images/swat.jpg" alt="Swat Valley">
+                <div class="card-content">
+                    <h3>Swat Valley</h3>
+                    <p>The Switzerland of Pakistan</p>
+                </div>
+            </article>
+        </a>
+
+        <a href="destinations/deosai.html" class="destination-link">
+            <article class="destination-card">
+                <img src="assets/images/deosai.jpg" alt="Deosai Plains">
+                <div class="card-content">
+                    <h3>Deosai Plains</h3>
+                    <p>Land of endless skies</p>
+                </div>
+            </article>
+        </a>
+
+    </div>
+</section>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="packages-section reveal">
+    <div class="section-header">
+        <h2>Choose Your Experience</h2>
+        <p>Curated journeys tailored to your travel style.</p>
+    </div>
+<!-- ================= PACKAGES SECTION ================= -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://www.laurewanders.com/wp-content/uploads/2025/02/Things-to-do-in-Skardu-Marsur-Rock.png" alt="Adventure">
+                        <span class="tag">Wilderness</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Adventure Trek</h3>
+                        <p class="stats">7 Days | Skardu & Deosai</p>
+                        <p class="desc">Conquer the high plains, camp under the stars, and explore the Cold Desert.</p>
+                        <div class="price-row">
+                            <span class="price">$850</span>
+                            <button class="details-btn" onclick="openPkg('adventure')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://eagleeye.com.pk/pttl/wp-content/uploads/2022/04/Rakaposhi_Nagar_GB_Pakistan-1-870x555.jpg" alt="Cultural">
+                        <span class="tag">Heritage</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Cultural Heritage</h3>
+                        <p class="stats">5 Days | Hunza Valley</p>
+                        <p class="desc">Explore ancient Altit & Baltit forts and witness the local silk-road traditions.</p>
+                        <div class="price-row">
+                            <span class="price">$550</span>
+                            <button class="details-btn" onclick="openPkg('cultural')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://t4.ftcdn.net/jpg/13/26/45/75/360_F_1326457566_8FDi6PnTZzDl21Til9KlmCnCC4zv7H2R.jpg" alt="Relaxation">
+                        <span class="tag">Luxury</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Zen Relaxation</h3>
+                        <p class="stats">4 Days | Neelum Valley</p>
+                        <p class="desc">Escape the noise in premium riverside resorts surrounded by lush green forests.</p>
+                        <div class="price-row">
+                            <span class="price">$400</span>
+                            <button class="details-btn" onclick="openPkg('relaxation')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1589552820164-f4b7a8a0562d?q=80&w=800" alt="Expedition">
+                        <span class="tag">Expedition</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Nanga Parbat Base</h3>
+                        <p class="stats">6 Days | Fairy Meadows</p>
+                        <p class="desc">Trek to the base of the Killer Mountain and stay in cozy alpine log cabins.</p>
+                        <div class="price-row">
+                            <span class="price">$700</span>
+                            <button class="details-btn" onclick="openPkg('nanga')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1627485264133-b12c9f45faf3?q=80&w=800" alt="Nature">
+                        <span class="tag">Nature</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Swat Serenity</h3>
+                        <p class="stats">5 Days | Kalam & Ushu</p>
+                        <p class="desc">Visit the Switzerland of the East with crystal clear lakes and cedar forests.</p>
+                        <div class="price-row">
+                            <span class="price">$450</span>
+                            <button class="details-btn" onclick="openPkg('swat')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=800" alt="Unique">
+                        <span class="tag">Unique</span>
+                    </div>
+                    <div class="package-body">
+                        <h3>Kalash Festivals</h3>
+                        <p class="stats">6 Days | Chitral</p>
+                        <p class="desc">Experience the vibrant colors and unique polytheistic culture of the Kalash people.</p>
+                        <div class="price-row">
+                            <span class="price">$600</span>
+                            <button class="details-btn" onclick="openPkg('kalash')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+<template id="data-adventure">
+    <p><strong>Level:</strong> High Trekking</p>
+    <ul class="itinerary">
+        <li><b>Day 1-2:</b> Skardu arrival & Upper Kachura Lake.</li>
+        <li><b>Day 3-4:</b> Deosai Plains overnight camping.</li>
+        <li><b>Day 5-7:</b> Shigar Valley & Katpana Desert dunes.</li>
+    </ul>
+    <div class="included">Includes: 4x4 Jeep, Camping Gear, and All Meals.</div>
+</template>
+
+<template id="data-cultural">
+    <p><strong>Focus:</strong> History & Architecture</p>
+    <ul class="itinerary">
+        <li><b>Day 1-2:</b> Baltit and Altit Fort guided tours.</li>
+        <li><b>Day 3-4:</b> Attabad Lake & Khunjerab China Border.</li>
+        <li><b>Day 5:</b> Local Karimabad handicrafts market.</li>
+    </ul>
+</template>
+
+<template id="data-relaxation">
+    <p><strong>Vibe:</strong> Zen & Greenery</p>
+    <ul class="itinerary">
+        <li><b>Day 1-2:</b> Keran riverside stay & Arang Kel hike.</li>
+        <li><b>Day 3-4:</b> Sharda Peeth ruins and trout farm visits.</li>
+    </ul>
+</template>
+
+<template id="data-nanga">
+    <p><strong>Experience:</strong> Alpine Magic</p>
+    <ul class="itinerary">
+        <li><b>Day 1-2:</b> Jeep ride to Tattu & trek to Fairy Meadows.</li>
+        <li><b>Day 3:</b> Nanga Parbat Base Camp full day trek.</li>
+        <li><b>Day 4-6:</b> Reflection Lake and return to Chilas.</li>
+    </ul>
+</template>
+
+<template id="data-swat">
+    <p><strong>Vibe:</strong> Switzerland of the East</p>
+    <ul class="itinerary">
+        <li><b>Day 1-2:</b> Kalam Valley and Ushu Cedar Forest.</li>
+        <li><b>Day 3:</b> Mahodand Lake Jeep safari and boating.</li>
+        <li><b>Day 4-5:</b> Malam Jabba Ski Resort chairlift ride.</li>
+    </ul>
+</template>
+
+<template id="data-kalash">
+    <p><strong>Focus:</strong> Unique Anthropology</p>
+    <ul class="itinerary">
+        <li><b>Day 1-3:</b> Enter Bumburet Valley & festival participation.</li>
+        <li><b>Day 4-6:</b> Visit Chitral Fort & Shahi Mosque history.</li>
+    </ul>
+</template>
+
+<div id="pkgModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closePkg()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+<!-- ================= PLAN MY TRIP ================= -->
+<section class="trip-builder-cta reveal">
+    <div class="cta-container">
+        <div class="cta-text">
+            <h2>Not sure where to start?</h2>
+            <p>Answer 3 simple questions and we'll craft the perfect Pakistan itinerary for you.</p>
+        </div>
+        <div class="cta-action">
+            <a href="plan-my-trip.html" class="plan-btn">
+                <span>Plan My Trip</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="booking-section">
+    <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+        <h2 style="color: var(--white); letter-spacing: 5px;">PLAN YOUR JOURNEY</h2>
+        <p style="color: var(--accent); opacity: 0.8;">Check availability and start your adventure</p>
+    </div>
+
+    <form class="booking-form">
+        <div class="form-group">
+            <label>Destination</label>
+            <select id="home-destination">
+                <option>Select Destination</option>
+                <option>Hunza Valley</option>
+                <option>Skardu</option>
+                <option>Fairytale Meadows</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Departure Date</label>
+            <input type="date">
+        </div>
+
+        <div class="form-group">
+            <label>Duration</label>
+            <input type="number" placeholder="Number of Days">
+        </div>
+
+        <div class="form-group">
+            <label>Travelers</label>
+            <input type="number" placeholder="Total Persons">
+        </div>
+
+        <button type="submit" class="booking-btn">Check Availability</button>
+    </form>
+</section>
+
+<section class="home-about-centered">
+    <div class="about-container">
+        <h3>About Pakistan</h3>
+        <p>
+            Pakistan is a land of dramatic landscapes, ancient civilizations, 
+            vibrant cultures, and timeless traditions.
+        </p>
+    </div>
+</section>
+<div id="scroll-progress"></div>
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>© 2025 Travel Pakistan With Us</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</footer>
+
+<div id="music-control" class="music-btn" style="cursor: pointer;">
+    <span id="music-icon">🔈</span> 
+    <span id="music-text">SOUND ON</span>
+</div>
+
+<script src="js/audio-manager.js" id="audio-script"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const swiper = new Swiper(".mySwiper", {
+        slidesPerView: 1,      // 1 card on mobile
+        spaceBetween: 20,
+        loop: true,           // Infinite loop
+        grabCursor: true,     // Hand icon on hover
+        
+        // Navigation Arrows
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+        
+        // Pagination Dots
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+
+        // Responsive Breakpoints
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 30
+            },
+            1024: {
+                slidesPerView: 3, // 3 cards side-by-side on desktop
+                spaceBetween: 30
+            }
+        }
+    });
+});
+
+/* Modal Functions */
+function openPkg(type) {
+    const modal = document.getElementById('pkgModal');
+    const body = document.getElementById('modalBody');
+    const template = document.getElementById(`data-${type}`);
+    
+    if (template) {
+        body.innerHTML = template.innerHTML;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closePkg() {
+    document.getElementById('pkgModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+</script>
+<!-- ================= JS ================= -->
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/audio-manager.js"></script>
+</body>
+</html>

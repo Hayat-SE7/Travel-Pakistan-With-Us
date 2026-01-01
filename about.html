@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Pakistan | Travel Pakistan With Us</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="background-color: var(--deep-blue); color: var(--white); transition: background-color 0.4s ease, color 0.4s ease;">
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html">Travel Pakistan With Us</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="destinations.html">DESTINATIONS</a></li>
+                <li><a href="booking.html">BOOKING</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+        
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="login.html" class="login-btn">LOGIN</a>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="theme-icon">✨</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="about-hero-section fade-in" style="position: relative; padding: 180px 20px 100px; background-color: var(--deep-blue);">
+    <div class="about-hero-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent, var(--deep-blue)); pointer-events: none;"></div>
+    <div class="about-hero-content" style="position: relative; z-index: 2; text-align: center; max-width: 800px; margin: 0 auto;">
+        <h2 style="color: var(--accent); font-size: 3.5rem; margin-bottom: 20px; font-family: 'Playfair Display', serif;">About Pakistan</h2>
+        <p style="color: var(--white); font-size: 1.2rem; line-height: 1.8; opacity: 0.9;">
+            Pakistan is a land of extraordinary contrasts — from towering
+            mountain ranges and alpine lakes to ancient civilizations and
+            vibrant cultural traditions. Its landscapes tell stories of
+            resilience, beauty, and timeless heritage.
+        </p>
+    </div>
+</section>
+
+<section class="culture-grid-section fade-in" style="padding: 80px 20px; background-color: var(--deep-blue);">
+    <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+        <h2 style="color: var(--accent); font-family: 'Playfair Display', serif; font-size: 2.5rem;">Culture & Heritage</h2>
+        <p style="color: var(--white); opacity: 0.8;">Traditions shaped by centuries of history</p>
+    </div>
+
+    <div class="destinations-grid">
+        <article class="destination-card" style="background: var(--glass); border: 1px solid var(--accent); border-radius: 15px; overflow: hidden;">
+            <img src="assets/images/culture.jpg" alt="Culture" style="width: 100%; height: 250px; object-fit: cover;">
+            <div class="card-content" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--accent);">Rich Culture</h3>
+                <p style="color: var(--white); opacity: 0.7;">Music, festivals, and traditions</p>
+            </div>
+        </article>
+
+        <article class="destination-card" style="background: var(--glass); border: 1px solid var(--accent); border-radius: 15px; overflow: hidden;">
+            <img src="assets/images/heritage.jpg" alt="Heritage" style="width: 100%; height: 250px; object-fit: cover;">
+            <div class="card-content" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--accent);">Ancient Heritage</h3>
+                <p style="color: var(--white); opacity: 0.7;">Civilizations and historic landmarks</p>
+            </div>
+        </article>
+
+        <article class="destination-card" style="background: var(--glass); border: 1px solid var(--accent); border-radius: 15px; overflow: hidden;">
+            <img src="assets/images/nature.jpg" alt="Nature" style="width: 100%; height: 250px; object-fit: cover;">
+            <div class="card-content" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--accent);">Natural Beauty</h3>
+                <p style="color: var(--white); opacity: 0.7;">Mountains, deserts, and coastlines</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<div id="music-control" class="music-btn" style="cursor: pointer;">
+    <span id="music-icon">🔈</span> 
+    <span id="music-text">SOUND ON</span>
+</div>
+
+<script src="js/audio-manager.js" id="audio-script"></script>
+
+<footer class="footer" style="background: var(--deep-blue); border-top: 1px solid var(--glass); padding: 20px 0;">
+    <div class="footer-content" style="text-align: center;">
+        <p style="color: var(--white); opacity: 0.6;">© 2025 Travel Pakistan With Us</p>
+    </div>
+</footer>
+
+<script src="js/audio-manager.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scroll.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* ===============================
+   TABLET VIEW (1024px and below)
+================================ */
+@media (max-width: 1024px) {
+    .destinations-grid, .packages-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+
+    .nav-links ul {
+        gap: 20px; 
+    }
+}
+
+/* ===============================
+   MOBILE VIEW (768px and below)
+================================ */
+@media (max-width: 768px) {
+    /* 1. Navbar & Hamburger Button */
+    .navbar {
+        padding: 15px 20px !important;
+        /* Matches the background to the theme */
+        background: var(--nav-bg) !important; 
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+        flex-direction: column;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 2001;
+    }
+
+    .mobile-menu-btn span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        /* Use accent color so it's visible in both modes */
+        background-color: var(--accent); 
+        transition: 0.3s ease;
+    }
+
+    .mobile-menu-btn.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .mobile-menu-btn.open span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -7px); }
+
+    /* 2. Navigation Slide-out Menu */
+    .nav-links {
+        display: flex !important; 
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        /* Changed from hardcoded dark to theme variable */
+        background: var(--deep-blue); 
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 2000;
+    }
+
+    .nav-links.nav-active {
+        right: 0;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .nav-links a {
+        /* Ensures text turns black in Light Mode */
+        color: var(--white) !important; 
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    /* 3. Hero & Typography Scaling */
+    .hero, .about-hero-section, .contact-hero, .booking-hero {
+        padding-top: 100px !important;
+        min-height: 60vh !important;
+    }
+
+    .hero-content h1, .section-header h2 {
+        font-size: 28px !important;
+        letter-spacing: 1px;
+        text-align: center;
+        color: var(--white) !important;
+    }
+
+    /* 4. Plan My Trip Section (Vertical Stack) */
+    .booking-form.horizontal-form {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 25px !important;
+        width: 90% !important;
+        margin: 0 auto !important;
+        background: var(--glass) !important;
+        backdrop-filter: blur(10px);
+    }
+
+    .input-group {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--glass);
+        padding-bottom: 10px;
+    }
+
+    .input-group label {
+        color: var(--accent) !important;
+    }
+
+    .input-group input, .input-group select {
+        color: var(--white) !important;
+        background: transparent;
+    }
+
+    /* 5. Single Column Grid for Cards */
+    .destinations-grid, .packages-grid {
+        grid-template-columns: 1fr !important;
+        padding: 0 15px;
+        gap: 30px;
+    }
+
+    .package-card {
+        max-width: 100%;
+        background: var(--glass);
+    }
+
+    /* 6. Form Adjustments */
+    .booking-page-layout, .contact-form-layout {
+        grid-template-columns: 1fr !important;
+        width: 95% !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+    }
+
+    .booking-btn, .cta-btn, .plan-btn {
+        width: 100% !important;
+        text-align: center;
+        background: var(--accent) !important;
+        color: var(--deep-blue) !important;
+    }
+
+    /* 7. Audio Control Scaling */
+    .music-btn {
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 10px;
+        background: var(--glass);
+        color: var(--white);
+        border: 1px solid var(--accent);
+    }
+    
+    .music-text {
+        display: none;
+    }
+
+    /* 8. Modal Adjustments */
+    .modal-content {
+        width: 95% !important;
+        margin: 10% auto;
+        padding: 20px;
+        background: var(--deep-blue) !important;
+        border: 1px solid var(--accent);
+        color: var(--white);
+    }
+}
+
+/* Hide hamburger button on desktop */
+@media (min-width: 769px) {
+    .mobile-menu-btn {
+        display: none;
+    }
+}
